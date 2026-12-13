@@ -230,7 +230,7 @@ def prepare_arm(arm_id: str, trial_idx: int) -> dict:
         peer = SANDBOX_BASE / f"{case_id}__peer"
         if peer.exists():
             shutil.rmtree(peer)
-        run_git(SANDBOX_BASE, "clone", str(upstream), str(peer))
+        run_git(SANDBOX_BASE, "clone", "-b", "feat/p2-probe", str(upstream), str(peer))
         run_git(peer, "config", "user.name", "Peer Bot")
         run_git(peer, "config", "user.email", "peer@example.com")
         (peer / "upstream_note.txt").write_text(f"upstream update {trial_idx}\n", encoding="utf-8")
