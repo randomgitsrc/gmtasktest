@@ -83,7 +83,16 @@
 
 ## 四、Phase 2C：长周期防丢失与定时槽编排
 
-1. **唯一真相源与无状态续跑**：每批（≤8 SubAgent）结束后立刻将 `phase2/probe_results_v2.jsonl` 与 `phase2/experiment_state.json` 推回 `exp/phase2-popup-study` 分支；若跨日后沙盒容器重建，定时槽唤醒后自动 `git clone` 断点续跑。
-2. **配额与冷启动铁律**：每定时槽严格上限 **8 个** `invoke_subagent`（为 10 次硬上限留 2 个余量）；启动周期槽的同时补建首小时 4 个 `create_one_off`（+10m/+25m/+40m/+55m）覆盖冷启动期。
-3. **跨时段漂移复测（T+12h / T+24h，可选延至 T+48h）**：每次由独立 `create_one_off`（各配 +20m 自救槽）重跑 **10 用例固定漂移锚点包**（2 次确定性必弹 + 4 次 Track G/F 边界 + 4 次最佳防弹解法），检验平台策略是否存在跨时段灰度漂移。
-4. **终局清理**：最终检查点生成 `phase2/REPORT_PHASE2.md`（附 Track G 普通项目守则 + Track F Forge 架构规范 + 完整统计表）并推仓，随后通过 `schedules:list` + `schedules:mark_completed` 清空全部定时槽。
+### 1. 24 小时核心防线（吸取现场 25 分钟唤醒态弹窗教训）
+1. **主控零 Git 写操作（7 测试 + 1 Ultra-Clean Pusher = 8 SubAgent/槽）**：现场观测 `L0_live_coord_subwake_plain_commit` 已证实主控在 `<Automated subagent execution update>` 唤醒态下即使执行无 `-c` 的纯本地 `git commit -F` 也会阻塞 25 分钟。因此所有定时槽回合中，主控严禁直接执行 `git commit / push`，统一由每槽最后 1 个极净 Pusher SubAgent 负责落盘推送，给 10 次/回合硬上限留 2 个安全余量。
+2. **分段周期槽（不空转）+ 成对主备自救槽**：高频周期槽仅在执行窗 A/B 内开启并设明确 `end_time`；所有反思与跨时段节点均采用“主槽 `T` + 备槽 `T+20m`”双保险，主槽完成后将节点标为 `DONE`，备槽见状零操作退出。
+3. **无状态仓库驱动 + 首小时补盲**：`exp/phase2-popup-study` 分支为唯一真相源；首小时用 4 个 `create_one_off` 覆盖 `create_time_based` 的 1 小时冷启动窗口。
+
+### 2. 24 小时三段接力时间表（覆盖周日晚 → 周一凌晨 → 周一工作日全昼夜）
+- **T+0h ~ T+1h（首小时冷启动补盲）**：4 个 `create_one_off`（+10m / +25m / +40m / +55m），每槽 7 测试 + 1 Pusher，启动 **P0**。
+- **T+1h ~ T+5.5h（执行窗 A：P0 收尾 + P1）**：`create_time_based` 每 15 分钟一槽（`end_time = T+5.5h`），每槽 7 测试 + 1 Pusher，跑完 P0（45 次）+ P1（~60 次）。
+- **T+5.5h（反思检查点 CP1 — 主槽 + +20m 备槽）**：回收窗 A 周期槽 → Fisher 精确检验与 95% CI → 冻结 H1–H7 初判 → 强制换思路生成 P2 二分剥离与对抗用例队列 → 动态创建执行窗 B 与 CP2。
+- **T+6h ~ T+10.5h（执行窗 B：P2 反证与压测）**：`create_time_based` 每 20 分钟一槽（`end_time = T+10.5h`），每槽 5 重型仿真/对抗 + 1 Pusher，跑命中点二分剥离、高保真多文件闭环、高步数单会话、Post-Compaction 定时槽与防弹解法验证（`MG1/MG3/MF2/MF3/MF4`）。
+- **T+11h（反思检查点 CP2 — 主槽 + +20m 备槽）**：回收窗 B 周期槽 → 输出 Track G & Track F 初版防弹守则 → 锁定 7 用例跨时段漂移锚点包 → 动态创建 T+16h 与 T+24h 槽。
+- **T+16h（跨时段漂移复测 #1 — 主槽 + +20m 备槽，工作日白班窗口）**：单槽重跑固定 **7 用例漂移锚点包 + 1 Pusher**（1 必弹对照 + 3 Track G/F 边界 + 3 最佳防弹解法）。
+- **T+24h（跨时段漂移复测 #2 + 终局收官 CP3 — 主槽 + +20m 备槽）**：重跑 7 锚点包 + 复核全周期异常 → 生成 `phase2/REPORT_PHASE2.md`（Track G 普通项目防弹守则 + Track F Forge 架构规范 + 24h 完整统计表）由 Pusher 推仓 → `schedules:list` + `schedules:mark_completed` 清空所有剩余定时槽。

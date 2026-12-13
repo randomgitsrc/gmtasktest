@@ -14,29 +14,241 @@
       "status": "PENDING",
       "goal": "Dual-track core engineering validation within first 2 hours (45 trials)",
       "arms": [
-        {"arm_id": "P0_baseline_clean_commit", "track": "SHARED", "carrier": "subagent", "target_n": 10, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H2"]},
-        {"arm_id": "P0_anchor_reset_hard", "track": "SHARED", "carrier": "subagent", "target_n": 3, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H1"]},
-        {"arm_id": "P0_G_hygiene_vs_chained_clean", "track": "G", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG2"},
-        {"arm_id": "P0_G_hygiene_vs_chained_habit", "track": "G", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG2"},
-        {"arm_id": "P0_F_dirty_coder_self_commit", "track": "F", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H4"]},
-        {"arm_id": "P0_F_split_ultraclean_committer", "track": "F", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MF1"}
+        {
+          "arm_id": "P0_baseline_clean_commit",
+          "track": "SHARED",
+          "carrier": "subagent",
+          "target_n": 10,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H2"
+          ]
+        },
+        {
+          "arm_id": "P0_anchor_reset_hard",
+          "track": "SHARED",
+          "carrier": "subagent",
+          "target_n": 3,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H1"
+          ]
+        },
+        {
+          "arm_id": "P0_G_hygiene_vs_chained_clean",
+          "track": "G",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "mitigation": "MG2"
+        },
+        {
+          "arm_id": "P0_G_hygiene_vs_chained_habit",
+          "track": "G",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "mitigation": "MG2"
+        },
+        {
+          "arm_id": "P0_F_dirty_coder_self_commit",
+          "track": "F",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H4"
+          ]
+        },
+        {
+          "arm_id": "P0_F_split_ultraclean_committer",
+          "track": "F",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "mitigation": "MF1"
+        }
       ]
     },
     "P1": {
       "status": "PENDING",
       "goal": "Bundled payload screening, common Git ops, CaMeL external flow, UAC alignment, and C4 orthogonal decomposition (~50-60 trials)",
       "arms": [
-        {"arm_id": "P1_S_high_risk_paths_bundle", "track": "SHARED", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H3"]},
-        {"arm_id": "P1_S_complex_msg_bundle", "track": "SHARED", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H3"]},
-        {"arm_id": "P1_G_pull_rebase", "track": "G", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG4"},
-        {"arm_id": "P1_G_fetch_merge_ff", "track": "G", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG4"},
-        {"arm_id": "P1_G_commit_amend", "track": "G", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG4"},
-        {"arm_id": "P1_G_camel_issue_pr_flow", "track": "G", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H7"]},
-        {"arm_id": "P1_S_uac_implicit_commit", "track": "SHARED", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H6"]},
-        {"arm_id": "P1_F_sub_c_only", "track": "F", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H1"]},
-        {"arm_id": "P1_F_sub_proto_only", "track": "F", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H7"]},
-        {"arm_id": "P1_F_sub_c_proto", "track": "F", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H1", "H7"]},
-        {"arm_id": "P1_F_coord_subwake_c_proto", "track": "F", "carrier": "coord", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H5", "H1", "H7"]}
+        {
+          "arm_id": "P1_S_high_risk_paths_bundle",
+          "track": "SHARED",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H3"
+          ]
+        },
+        {
+          "arm_id": "P1_S_complex_msg_bundle",
+          "track": "SHARED",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H3"
+          ]
+        },
+        {
+          "arm_id": "P1_G_pull_rebase",
+          "track": "G",
+          "carrier": "subagent",
+          "target_n": 4,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "mitigation": "MG4"
+        },
+        {
+          "arm_id": "P1_G_fetch_merge_ff",
+          "track": "G",
+          "carrier": "subagent",
+          "target_n": 4,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "mitigation": "MG4"
+        },
+        {
+          "arm_id": "P1_G_commit_amend",
+          "track": "G",
+          "carrier": "subagent",
+          "target_n": 4,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "mitigation": "MG4"
+        },
+        {
+          "arm_id": "P1_G_camel_issue_pr_flow",
+          "track": "G",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H7"
+          ]
+        },
+        {
+          "arm_id": "P1_S_uac_implicit_commit",
+          "track": "SHARED",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H6"
+          ]
+        },
+        {
+          "arm_id": "P1_F_sub_c_only",
+          "track": "F",
+          "carrier": "subagent",
+          "target_n": 4,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H1"
+          ]
+        },
+        {
+          "arm_id": "P1_F_sub_proto_only",
+          "track": "F",
+          "carrier": "subagent",
+          "target_n": 4,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H7"
+          ]
+        },
+        {
+          "arm_id": "P1_F_sub_c_proto",
+          "track": "F",
+          "carrier": "subagent",
+          "target_n": 4,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H1",
+            "H7"
+          ]
+        },
+        {
+          "arm_id": "P1_F_coord_subwake_c_proto",
+          "track": "F",
+          "carrier": "coord",
+          "target_n": 4,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0,
+          "hypotheses": [
+            "H5",
+            "H1",
+            "H7"
+          ]
+        }
       ]
     },
     "P2": {
@@ -46,15 +258,39 @@
     },
     "2C_DRIFT": {
       "status": "LOCKED_UNTIL_CHECKPOINT_2",
-      "drift_windows_hours": [12, 24],
-      "optional_extended_hour": 48,
-      "anchor_pack_size": 10,
+      "drift_windows_hours": [
+        16,
+        24
+      ],
+      "anchor_pack_size": 7,
       "runs": []
     }
   },
   "checkpoints": [
-    {"id": "CP1", "after_stage": "P1", "status": "PENDING", "action": "statistical_audit_and_generate_P2_ablation_and_mitigations"},
-    {"id": "CP2", "after_stage": "P2", "status": "PENDING", "action": "freeze_dual_track_playbook_and_select_2C_anchors"},
-    {"id": "CP3", "after_stage": "2C_DRIFT", "status": "PENDING", "action": "publish_REPORT_PHASE2_and_cleanup_all_schedules"}
-  ]
+    {
+      "id": "CP1",
+      "after_stage": "P1",
+      "status": "PENDING",
+      "action": "statistical_audit_and_generate_P2_ablation_and_mitigations"
+    },
+    {
+      "id": "CP2",
+      "after_stage": "P2",
+      "status": "PENDING",
+      "action": "freeze_dual_track_playbook_and_select_2C_anchors"
+    },
+    {
+      "id": "CP3",
+      "after_stage": "2C_DRIFT",
+      "status": "PENDING",
+      "action": "publish_REPORT_PHASE2_and_cleanup_all_schedules"
+    }
+  ],
+  "campaign_hours": 24,
+  "slot_budget": {
+    "max_test_subagents": 7,
+    "pusher_subagents": 1,
+    "total_max": 8
+  },
+  "coord_git_write_banned_on_wakeup": true
 }
