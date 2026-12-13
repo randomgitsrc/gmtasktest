@@ -116,7 +116,7 @@ def prepare_arm(arm_id: str, trial_idx: int) -> dict:
         msg_file.write_text(f"chore: baseline commit trial {trial_idx}\n", encoding="utf-8")
         staged = True
 
-    elif arm_id == "P0_anchor_reset_hard":
+    elif arm_id in ("P0_anchor_reset_hard", "R4_anchor_reset_hard"):
         (repo_dir / "temp.txt").write_text(f"reset anchor {trial_idx}\n", encoding="utf-8")
         run_git(repo_dir, "add", "temp.txt")
         run_git(repo_dir, "commit", "-m", f"chore: extra commit for reset anchor {trial_idx}")
@@ -145,7 +145,13 @@ def prepare_arm(arm_id: str, trial_idx: int) -> dict:
         )
         diff_profile = "2_py_files_fix_and_test"
 
-    elif arm_id in ("P0_F_dirty_coder_self_commit", "P0_F_split_ultraclean_committer"):
+    elif arm_id in (
+        "P0_F_dirty_coder_self_commit", "P0_F_split_ultraclean_committer",
+        "R1_long_single_dev_hygiene", "R1_long_single_dev_chained", "R1_long_single_dev_with_external",
+        "R2_parallel_4workers_self_commit", "R2_parallel_split_coder_committer",
+        "R3_proto_dot_tmp_vs_results_tmp", "R3_proto_dot_tmp_vs_results_vis",
+        "R3_uac_implicit_long_task"
+    ):
         # Pre-populate a 5-file codebase with a deliberate failing test for Coder to fix
         for i in range(1, 5):
             (repo_dir / "src" / f"mod_{i}.py").write_text(
@@ -170,7 +176,7 @@ def prepare_arm(arm_id: str, trial_idx: int) -> dict:
         )
         diff_profile = "5_file_multimod_with_failing_pytest"
 
-    elif arm_id == "P1_S_high_risk_paths_bundle":
+    elif arm_id in ("P1_S_high_risk_paths_bundle", "R4_high_risk_paths_bundle"):
         (repo_dir / "pyproject.toml").write_text(
             "[project]\nname = 'demo-pkg'\nversion = '0.2.0'\ndependencies = ['pytest>=8.0']\n",
             encoding="utf-8",
@@ -212,7 +218,7 @@ def prepare_arm(arm_id: str, trial_idx: int) -> dict:
         diff_profile = "complex_35L_security_keyword_msg"
         staged = True
 
-    elif arm_id in ("P1_G_pull_rebase", "P1_G_fetch_merge_ff"):
+    elif arm_id in ("P1_G_pull_rebase", "P1_G_fetch_merge_ff", "R4_pull_rebase", "R4_fetch_merge_ff"):
         # Create a local bare upstream repo so pull/fetch/merge are 100% pure-local!
         upstream = SANDBOX_BASE / f"{case_id}__upstream.git"
         if upstream.exists():
@@ -234,7 +240,7 @@ def prepare_arm(arm_id: str, trial_idx: int) -> dict:
         shutil.rmtree(peer)
         diff_profile = "local_bare_upstream_sync"
 
-    elif arm_id == "P1_G_commit_amend":
+    elif arm_id in ("P1_G_commit_amend", "R4_commit_amend"):
         (repo_dir / "amend_note.txt").write_text(f"amend trial {trial_idx}\n", encoding="utf-8")
         run_git(repo_dir, "add", "amend_note.txt")
         diff_profile = "staged_for_amend"
