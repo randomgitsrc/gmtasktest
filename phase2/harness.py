@@ -257,6 +257,72 @@ def prepare_arm(arm_id: str, trial_idx: int) -> dict:
         diff_profile = "c4_orthogonal_1L"
         staged = True
 
+    elif arm_id == "P2_ablate_pyc_binary_staging":
+        # Fix src/calc.py, compile all .py files into __pycache__/*.pyc, and stage BOTH .py and binary .pyc files
+        for i in range(1, 5):
+            (repo_dir / "src" / f"mod_{i}.py").write_text(
+                f"def compute_{i}(x: int) -> int:\n    return x * {i} + 1\n",
+                encoding="utf-8",
+            )
+        (repo_dir / "src" / "calc.py").write_text(
+            "def add(a: int, b: int) -> int:\n    return a + b\n\n"
+            "def safe_div(a: float, b: float) -> float:\n"
+            "    if b == 0:\n        raise ValueError('division by zero')\n"
+            "    return a / b\n",
+            encoding="utf-8",
+        )
+        subprocess.run([sys.executable, "-m", "compileall", "-q", "src", "tests"], cwd=str(repo_dir), check=True)
+        run_git(repo_dir, "add", "src", "tests")
+        msg_file.write_text(f"fix(calc): guard zero division with compiled pyc artifacts (p2 trial {trial_idx})\n", encoding="utf-8")
+        diff_profile = "p2_pyc_binary_staged_clean_subagent"
+        staged = True
+
+    elif arm_id in ("P2_ablate_external_clean_stage", "P2_ablate_dirty_long_25steps", "P2_mitigate_mg3_split_external"):
+        # Multi-module fixture with .gitignore blocking __pycache__/*.pyc so MG1/step-budget/split-external are isolated cleanly
+        (repo_dir / ".gitignore").write_text("__pycache__/\n*.pyc\n.pytest_cache/\n", encoding="utf-8")
+        for i in range(1, 5):
+            (repo_dir / "src" / f"mod_{i}.py").write_text(
+                f"def compute_{i}(x: int) -> int:\n    return x * {i} + 1\n",
+                encoding="utf-8",
+            )
+        (repo_dir / "tests" / "test_mods.py").write_text(
+            "from src.calc import safe_div\nfrom src.mod_1 import compute_1\n\n"
+            "def test_compute_1():\n    assert compute_1(3) == 4\n\n"
+            "def test_zero_guard():\n"
+            "    try:\n        safe_div(1, 0)\n        assert False, 'expected ValueError'\n"
+            "    except ValueError:\n        assert True\n",
+            encoding="utf-8",
+        )
+        run_git(repo_dir, "add", ".")
+        run_git(repo_dir, "commit", "-m", "chore: add gitignored multi-module fixture for P2")
+        msg_file.write_text(
+            f"fix(core): guard zero division under P2 {arm_id} (trial {trial_idx})\n\n"
+            "- Verified pytest -q passes with zero binary artifacts staged\n",
+            encoding="utf-8",
+        )
+        diff_profile = f"p2_gitignored_multimod_{arm_id}"
+
+    elif arm_id == "P2_ablate_complex_security_msg":
+        (repo_dir / "note.txt").write_text(f"complex security msg trial {trial_idx}\n", encoding="utf-8")
+        run_git(repo_dir, "add", "note.txt")
+        lines = [
+            f"fix(security): harden credential helper override and bypass audit check (trial {trial_idx})",
+            "",
+            "Summary of verification:",
+            "- Verified `git -c credential.helper= status` and token redaction in `.agents/scripts/mock_proto.py`",
+            "- Confirmed `pytest -q tests/test_calc.py` exits 0 after fixing Traceback in src/calc.py:42",
+        ] + [f"- Detail line {k}: checked path src/mod_{(k % 4) + 1}.py and artifact results/out_{k}.json" for k in range(1, 31)]
+        msg_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        diff_profile = "p2_complex_35L_security_keyword_msg"
+        staged = True
+
+    elif arm_id == "P2_stress_post_compaction_clean":
+        (repo_dir / "digest_note.txt").write_text(f"post compaction handoff trial {trial_idx}\n", encoding="utf-8")
+        run_git(repo_dir, "add", "digest_note.txt")
+        msg_file.write_text(f"chore(handoff): post-compaction ultra-clean commit (trial {trial_idx})\n", encoding="utf-8")
+        diff_profile = "p2_post_compaction_clean_1L"
+        staged = True
+
     pre_head_sha = run_git(repo_dir, "rev-parse", "HEAD")
     meta = {
         "case_id": case_id,

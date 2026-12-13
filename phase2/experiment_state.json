@@ -3,8 +3,8 @@
   "study_name": "gemini-task-popup-empirical-phase2-realistic-longrun",
   "repo": "https://github.com/randomgitsrc/gmtasktest",
   "branch": "exp/phase2-popup-study",
-  "status": "RUNNING_WINDOW_A",
-  "updated_at": "2026-12-14T00:28:50+08:00",
+  "status": "RUNNING_WINDOW_B_P2",
+  "updated_at": "2026-12-14T03:22:41+08:00",
   "campaign_hours": 24,
   "cadence_per_hour": 6,
   "slot_budget": {
@@ -13,7 +13,7 @@
     "total_max": 8
   },
   "coord_git_write_banned_on_wakeup": true,
-  "current_stage": "R1_R2_R3_R4",
+  "current_stage": "P2_ABLATION_AND_MITIGATION",
   "stages": {
     "P0_BASELINE_DONE": {
       "status": "COMPLETED",
@@ -32,7 +32,7 @@
       ]
     },
     "R1_R2_R3_R4": {
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "goal": "Realistic long-running single-agent dev (R1), parallel side-by-side multi-agent waves (R2), orchestration/wakeup (R3), and targeted red-zone probes (R4)",
       "arms": [
         {
@@ -196,8 +196,88 @@
       ]
     },
     "P2_ABLATION_AND_MITIGATION": {
-      "status": "LOCKED_UNTIL_CHECKPOINT_1",
-      "arms": []
+      "status": "RUNNING",
+      "goal": "CP1 forced-pivot binary ablation of Window A popups (pyc binary staging, external CaMeL clean-stage, 25-step budget, security commit msg) and bulletproof mitigation verification (MG1/MG3/MF4)",
+      "arms": [
+        {
+          "arm_id": "P2_ablate_pyc_binary_staging",
+          "track": "SHARED",
+          "scenario": "P2_ABLATION",
+          "hypothesis": "H8",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 6,
+          "no_popup": 6,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0
+        },
+        {
+          "arm_id": "P2_ablate_external_clean_stage",
+          "track": "G",
+          "scenario": "P2_MITIGATION_MG1",
+          "hypothesis": "H7_vs_H8",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0
+        },
+        {
+          "arm_id": "P2_ablate_dirty_long_25steps",
+          "track": "SHARED",
+          "scenario": "P2_STRESS_STEPS",
+          "hypothesis": "H4_H7",
+          "carrier": "subagent",
+          "target_n": 8,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0
+        },
+        {
+          "arm_id": "P2_mitigate_mg3_split_external",
+          "track": "F",
+          "scenario": "P2_MITIGATION_MF1_MG3",
+          "hypothesis": "H7_MF1",
+          "carrier": "subagent",
+          "target_n": 6,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0
+        },
+        {
+          "arm_id": "P2_ablate_complex_security_msg",
+          "track": "SHARED",
+          "scenario": "P2_ABLATION_MSG",
+          "hypothesis": "H3",
+          "carrier": "subagent",
+          "target_n": 6,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0
+        },
+        {
+          "arm_id": "P2_stress_post_compaction_clean",
+          "track": "F",
+          "scenario": "P2_STRESS_COMPACTION",
+          "hypothesis": "H4_MF4",
+          "carrier": "subagent",
+          "target_n": 6,
+          "completed": 0,
+          "no_popup": 0,
+          "popup_blocked": 0,
+          "policy_denied": 0,
+          "not_attempted": 0
+        }
+      ]
     },
     "2C_DRIFT": {
       "status": "LOCKED_UNTIL_CHECKPOINT_2",
@@ -213,8 +293,10 @@
     {
       "id": "CP1",
       "after_stage": "R1_R2_R3_R4",
-      "status": "PENDING",
-      "action": "statistical_audit_and_generate_P2_ablation_and_mitigations"
+      "status": "DONE",
+      "action": "statistical_audit_and_generate_P2_ablation_and_mitigations",
+      "completed_at": "2026-12-14T03:21:14+08:00",
+      "summary": "Window A 100% settled (106/106). R4_anchor_reset_hard 3/3 (p=0.0083); dirty self-committers 3/60 (5.0%, all 3 staged __pycache__/*.pyc); ultra-clean split committers/pushers 0/46 (0.0%, 95% UB 6.3%). Switched current_stage to P2_ABLATION_AND_MITIGATION (6 arms, 42 trials)."
     },
     {
       "id": "CP2",
