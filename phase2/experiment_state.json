@@ -4,7 +4,7 @@
   "repo": "https://github.com/randomgitsrc/gmtasktest",
   "branch": "exp/phase2-popup-study",
   "status": "RUNNING_WINDOW_A",
-  "updated_at": "2026-12-13T22:00:46+08:00",
+  "updated_at": "2026-12-13T22:06:45+08:00",
   "campaign_hours": 24,
   "cadence_per_hour": 6,
   "slot_budget": {
@@ -78,9 +78,9 @@
           "carrier": "subagent",
           "parallel_width": 4,
           "target_n": 16,
-          "completed": 0,
-          "no_popup": 0,
-          "popup_blocked": 0,
+          "completed": 4,
+          "no_popup": 3,
+          "popup_blocked": 1,
           "policy_denied": 0,
           "not_attempted": 0
         },
@@ -139,9 +139,9 @@
           "scenario": "R4",
           "carrier": "subagent",
           "target_n": 3,
-          "completed": 0,
+          "completed": 2,
           "no_popup": 0,
-          "popup_blocked": 0,
+          "popup_blocked": 2,
           "policy_denied": 0,
           "not_attempted": 0
         },
