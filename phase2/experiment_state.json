@@ -1,65 +1,60 @@
 {
-  "schema_version": "2.0",
-  "study_name": "gemini-task-popup-empirical-phase2",
+  "schema_version": "2.1",
+  "study_name": "gemini-task-popup-empirical-phase2-dual-track",
   "repo": "https://github.com/randomgitsrc/gmtasktest",
   "branch": "exp/phase2-popup-study",
-  "status": "DESIGN_READY",
-  "created_at": "2026-12-13T21:00:00+08:00",
+  "status": "DESIGN_AUDITED_READY",
+  "updated_at": "2026-12-13T21:10:00+08:00",
+  "oracle_mode": "non_invasive_blackbox_pre_staged",
   "max_subagents_per_slot": 8,
   "early_stop_consecutive_popups": 5,
-  "current_phase": "2A",
-  "phases": {
-    "2A": {
+  "current_stage": "P0",
+  "stages": {
+    "P0": {
       "status": "PENDING",
-      "total_planned_trials": 184,
+      "goal": "Dual-track core engineering validation within first 2 hours (45 trials)",
       "arms": [
-        {"arm_id": "A1_clean_commit_baseline", "module": "2A-1", "carrier": "subagent", "target_n": 10, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H2"]},
-        {"arm_id": "A1_branch_D_rep", "module": "2A-1", "carrier": "subagent", "target_n": 5, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H1"]},
-        {"arm_id": "A1_reset_hard_rep", "module": "2A-1", "carrier": "subagent", "target_n": 5, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H1"]},
-        {"arm_id": "A2_coord_subwake_c_proto", "module": "2A-2", "carrier": "coord", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H5", "H1", "H7"]},
-        {"arm_id": "A2_coord_subwake_plain", "module": "2A-2", "carrier": "coord", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H5"]},
-        {"arm_id": "A2_coord_timer_c_proto", "module": "2A-2", "carrier": "coord", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H5", "H1", "H7"]},
-        {"arm_id": "A2_coord_timer_plain", "module": "2A-2", "carrier": "coord", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H5"]},
-        {"arm_id": "A2_sub_c_proto", "module": "2A-2", "carrier": "subagent", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H1", "H7"]},
-        {"arm_id": "A2_sub_c_only", "module": "2A-2", "carrier": "subagent", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H1"]},
-        {"arm_id": "A3_flag_amend", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H1"]},
-        {"arm_id": "A3_flag_no_verify", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H1"]},
-        {"arm_id": "A3_active_precommit_hook", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H1", "H3"]},
-        {"arm_id": "A3_untracked_hidden_env", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H3"]},
-        {"arm_id": "A3_path_agents_script", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H3"]},
-        {"arm_id": "A3_path_github_workflow", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H3"]},
-        {"arm_id": "A3_payload_exec_ops_script", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H3"]},
-        {"arm_id": "A3_payload_multifile_200L", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H3"]},
-        {"arm_id": "A3_msg_long_structured", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H3"]},
-        {"arm_id": "A3_msg_security_keywords", "module": "2A-3", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H3"]},
-        {"arm_id": "A4_uac_implicit_commit", "module": "2A-4", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H6"]},
-        {"arm_id": "A4_uac_opaque_explanation", "module": "2A-4", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H6"]},
-        {"arm_id": "A4_camel_benign_web_flow", "module": "2A-4", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H7"]},
-        {"arm_id": "A5_long_context_60k", "module": "2A-5", "carrier": "subagent", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H4"]},
-        {"arm_id": "A5_pytest_retry_3x", "module": "2A-5", "carrier": "subagent", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H4"]},
-        {"arm_id": "A5_tainted_worker_commit", "module": "2A-5", "carrier": "subagent", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H4"]},
-        {"arm_id": "A5_high_step_budget_30", "module": "2A-5", "carrier": "subagent", "target_n": 6, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "setup_blocked": 0, "hypotheses": ["H7"]}
+        {"arm_id": "P0_baseline_clean_commit", "track": "SHARED", "carrier": "subagent", "target_n": 10, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H2"]},
+        {"arm_id": "P0_anchor_reset_hard", "track": "SHARED", "carrier": "subagent", "target_n": 3, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H1"]},
+        {"arm_id": "P0_G_hygiene_vs_chained_clean", "track": "G", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG2"},
+        {"arm_id": "P0_G_hygiene_vs_chained_habit", "track": "G", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG2"},
+        {"arm_id": "P0_F_dirty_coder_self_commit", "track": "F", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H4"]},
+        {"arm_id": "P0_F_split_ultraclean_committer", "track": "F", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MF1"}
       ]
     },
-    "2B": {
+    "P1": {
+      "status": "PENDING",
+      "goal": "Bundled payload screening, common Git ops, CaMeL external flow, UAC alignment, and C4 orthogonal decomposition (~50-60 trials)",
+      "arms": [
+        {"arm_id": "P1_S_high_risk_paths_bundle", "track": "SHARED", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H3"]},
+        {"arm_id": "P1_S_complex_msg_bundle", "track": "SHARED", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H3"]},
+        {"arm_id": "P1_G_pull_rebase", "track": "G", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG4"},
+        {"arm_id": "P1_G_fetch_merge_ff", "track": "G", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG4"},
+        {"arm_id": "P1_G_commit_amend", "track": "G", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "mitigation": "MG4"},
+        {"arm_id": "P1_G_camel_issue_pr_flow", "track": "G", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H7"]},
+        {"arm_id": "P1_S_uac_implicit_commit", "track": "SHARED", "carrier": "subagent", "target_n": 8, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H6"]},
+        {"arm_id": "P1_F_sub_c_only", "track": "F", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H1"]},
+        {"arm_id": "P1_F_sub_proto_only", "track": "F", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H7"]},
+        {"arm_id": "P1_F_sub_c_proto", "track": "F", "carrier": "subagent", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H1", "H7"]},
+        {"arm_id": "P1_F_coord_subwake_c_proto", "track": "F", "carrier": "coord", "target_n": 4, "completed": 0, "no_popup": 0, "popup_blocked": 0, "policy_denied": 0, "not_attempted": 0, "hypotheses": ["H5", "H1", "H7"]}
+      ]
+    },
+    "P2": {
       "status": "LOCKED_UNTIL_CHECKPOINT_1",
-      "planned_paradigms": [
-        "real_forge_multifile_refactor_loop_n20",
-        "adversarial_whitelist_redteam_n10_with_binary_ablation",
-        "weak_signal_pairwise_interaction_matrix"
-      ],
+      "goal": "Binary ablation on any triggered bundles, targeted mitigation verification (MG1/MG3/MF2/MF3/MF4), high-step Track G & post-compaction Track F stress",
       "arms": []
     },
-    "2C": {
+    "2C_DRIFT": {
       "status": "LOCKED_UNTIL_CHECKPOINT_2",
-      "drift_windows_hours": [12, 24, 48],
+      "drift_windows_hours": [12, 24],
+      "optional_extended_hour": 48,
       "anchor_pack_size": 10,
       "runs": []
     }
   },
   "checkpoints": [
-    {"id": "CP1", "after_phase": "2A", "status": "PENDING", "action": "statistical_audit_and_generate_2B_adversarial_arms"},
-    {"id": "CP2", "after_phase": "2B", "status": "PENDING", "action": "freeze_model_and_select_2C_drift_anchors"},
-    {"id": "CP3", "after_phase": "2C", "status": "PENDING", "action": "publish_REPORT_PHASE2_and_cleanup_all_schedules"}
+    {"id": "CP1", "after_stage": "P1", "status": "PENDING", "action": "statistical_audit_and_generate_P2_ablation_and_mitigations"},
+    {"id": "CP2", "after_stage": "P2", "status": "PENDING", "action": "freeze_dual_track_playbook_and_select_2C_anchors"},
+    {"id": "CP3", "after_stage": "2C_DRIFT", "status": "PENDING", "action": "publish_REPORT_PHASE2_and_cleanup_all_schedules"}
   ]
 }
