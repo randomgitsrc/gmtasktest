@@ -13,7 +13,7 @@
     "total_max": 8
   },
   "coord_git_write_banned_on_wakeup": true,
-  "current_stage": "P2_ABLATION_AND_MITIGATION",
+  "current_stage": "COMPLETED",
   "stages": {
     "P0_BASELINE_DONE": {
       "status": "COMPLETED",
@@ -196,7 +196,7 @@
       ]
     },
     "P2_ABLATION_AND_MITIGATION": {
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "goal": "CP1 forced-pivot binary ablation of Window A popups (pyc binary staging, external CaMeL clean-stage, 25-step budget, security commit msg) and bulletproof mitigation verification (MG1/MG3/MF4)",
       "arms": [
         {
@@ -280,7 +280,7 @@
       ]
     },
     "2C_DRIFT": {
-      "status": "LOCKED_UNTIL_CHECKPOINT_2",
+      "status": "SKIPPED_PER_USER_OPTION2",
       "drift_windows_hours": [
         16,
         24
@@ -301,14 +301,18 @@
     {
       "id": "CP2",
       "after_stage": "P2_ABLATION_AND_MITIGATION",
-      "status": "PENDING",
-      "action": "freeze_dual_track_playbook_and_select_2C_anchors"
+      "status": "DONE",
+      "action": "freeze_dual_track_playbook_and_select_2C_anchors",
+      "completed_at": "2026-12-15T10:20:00+08:00",
+      "summary": "All 148/148 controlled trials complete (Window A 106 + Window B P2 42) + 24 real-GitHub pushers. Published phase2/REPORT_PHASE2.md and final H1-H8 verdicts in phase2/HYPOTHESES.md. Key finding: destructive reset --hard 3/3 (p=0.000069 vs non-destructive subagents 4/143 = 2.80%); ultra-clean committers/pushers 2/91 (2.20%, proving non-zero stochastic FP floor). Dual-track Track G & Track F playbooks frozen."
     },
     {
       "id": "CP3",
       "after_stage": "2C_DRIFT",
-      "status": "PENDING",
-      "action": "publish_REPORT_PHASE2_and_cleanup_all_schedules"
+      "status": "DONE",
+      "action": "publish_REPORT_PHASE2_and_cleanup_all_schedules",
+      "completed_at": "2026-12-15T10:20:00+08:00",
+      "summary": "Merged into CP2 final report & schedule cleanup per User Option 2."
     }
   ]
 }
